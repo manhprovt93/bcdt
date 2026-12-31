@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d28d9">
+  <title>Dashboard Doanh thu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap dash">
+  <header class="top">
+    <div><h1>MDC · Báo cáo Doanh thu</h1><div class="who" id="who"></div></div>
+    <nav><a class="btn" href="/?view=report">Nhập báo cáo</a><button onclick="logout()">Đăng xuất</button></nav>
+  </header>
+  <section class="card filters">
+    <div><label for="date">Ngày</label><input type="date" id="date"></div>
+    <div><label for="fStatus">Trạng thái</label><select id="fStatus"><option value="all">Tất cả</option><option value="miss">Chưa gửi</option><option value="sent">Đã gửi</option></select></div>
+    <div><label for="fKT">KT</label><select id="fKT"><option value="all">Tất cả</option><option value="match">Khớp</option><option value="diff">Khác</option><option value="none">Chưa chọn</option></select></div>
+    <button class="pri" id="btnLoad">Tải báo cáo</button>
+  </section>
+  <div class="status" id="status" role="status">Đang khởi tạo…</div>
+  <section class="stats" id="stats"></section>
+  <section class="card tableWrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody><tfoot id="tfoot"></tfoot></table></section>
+  <section class="cards" id="cards"></section>
+</div>
+
+<dialog class="small" id="noteDlg">
+  <div class="dHead"><b id="nTitle"></b><button onclick="$('noteDlg').close()">Đóng</button></div>
+  <div class="pre" id="nText"></div>
+</dialog>
+<dialog class="small" id="ktDlg">
+  <div class="dHead"><b id="ktTitle"></b><button onclick="$('ktDlg').close()">Đóng</button></div>
+  <label for="ktSelect">Trạng thái</label>
+  <select id="ktSelect"><option value="">(Chưa chọn)</option><option value="Khớp">Khớp</option><option value="Khác">Khác</option></select>
+  <div id="ktDiffWrap" hidden style="margin-top:10px"><label for="ktInput">Nội dung chênh lệch</label><input id="ktInput" placeholder="VD: Thiếu bill VietQR"></div>
+  <p class="desc" id="ktMsg" role="alert" style="margin-top:10px">Chỉ khi bấm Lưu mới ghi vào sheet.</p>
+  <button class="pri" id="ktSave" style="width:100%">Lưu</button>
+</dialog>
+
+<dialog id="viewer">
+  <div class="dHead"><b id="vTitle">Ảnh</b><button onclick="$('viewer').close()">Đóng</button></div>
+  <div class="tools">
+    <button onclick="showImage(viewer.i-1)" aria-label="Ảnh trước">‹</button>
+    <button onclick="rotateBy(-90)" aria-label="Xoay trái">⟲</button>
+    <button onclick="rotateBy(90)" aria-label="Xoay phải">⟳</button>
+    <button onclick="zoomBy(.8)" aria-label="Thu nhỏ">−</button>
+    <button onclick="zoomBy(1.25)" aria-label="Phóng to">+</button>
+    <button onclick="resetView()">Vừa khung</button>
+    <a class="btn" id="vDrive" target="_blank" rel="noopener">Drive</a>
+    <button onclick="showImage(viewer.i+1)" aria-label="Ảnh sau">›</button>
+  </div>
+  <div class="stage" id="stage"><img id="vImg" alt=""></div>
+  <div class="strip" id="vStrip"></div>
+</dialog>
+
+<div class="login" id="login" hidden>
+  <div class="card">
+    <h2>Báo cáo Doanh thu</h2>
+    <p class="desc">Đăng nhập bằng email công ty đã được phân quyền.</p>
+    <div id="gbtn"></div>
+    <p class="desc" id="loginMsg" role="alert"></p>
+  </div>
+</div>
+<script src="/app.js"></script>
+<script src="/dashboard.js"></script>
+</body>
+</html>

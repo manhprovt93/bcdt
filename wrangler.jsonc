@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bcdt",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "123869724898-576elgp8m8dk53unogv3hs3396scr972.apps.googleusercontent.com",
+    "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbzPmFPoiEsuRriVm_rYkg2IIf4p6l6MoqFD-sbrS4dvWkldBevDu-Keo3hCuwfkKsUhUQ/exec"
+  },
+  "observability": { "enabled": true }
+}
