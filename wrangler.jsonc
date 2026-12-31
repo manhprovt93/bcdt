@@ -7,7 +7,7 @@
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "vars": {
     "GOOGLE_CLIENT_ID": "123869724898-576elgp8m8dk53unogv3hs3396scr972.apps.googleusercontent.com",
-    "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbzPmFPoiEsuRriVm_rYkg2IIf4p6l6MoqFD-sbrS4dvWkldBevDu-Keo3hCuwfkKsUhUQ/exec"
+    "APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbzq6kawiALgbuo-3WJD2x0e4yz7S7FQ5v5VRMyRNusVw6IME-1N3oDYHJ_13QmPnMghPw/exec"
   },
   "observability": { "enabled": true }
 }
